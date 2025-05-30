@@ -1,0 +1,9 @@
+*.a
+*.o
+*.out
+*.log
+test*
+*test
+amazed
+binaries
+result.txt
