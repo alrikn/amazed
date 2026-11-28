@@ -10,16 +10,16 @@
 
 static int init_gfx(gfx_t *gfx, core_t *core)
 {
-    sfVideoMode mode = {WIN_W, WIN_H, 32};
+    sfVideoMode mode = {{WIN_W, WIN_H}, 32};
 
-    gfx->win = sfRenderWindow_create(mode, "amazed", sfClose, NULL);
+    gfx->win = sfRenderWindow_create(mode, "amazed", sfClose, sfWindowed,
+        NULL);
     if (!gfx->win)
         return 84;
     sfRenderWindow_setFramerateLimit(gfx->win, 60);
     gfx->font = sfFont_createFromFile(FONT_PATH);
     if (gfx->font) {
-        gfx->text = sfText_create();
-        sfText_setFont(gfx->text, gfx->font);
+        gfx->text = sfText_create(gfx->font);
         sfText_setCharacterSize(gfx->text, 13);
     }
     gfx->clock = sfClock_create();
