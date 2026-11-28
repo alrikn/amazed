@@ -18,16 +18,6 @@ void draw_label(gfx_t *gfx, const char *str, sfVector2f pos, sfColor color)
     sfRenderWindow_drawText(gfx->win, gfx->text, NULL);
 }
 
-static sfColor robot_color(int robot)
-{
-    static const sfColor palette[] = {
-        {66, 165, 245, 255}, {171, 71, 188, 255}, {255, 167, 38, 255},
-        {38, 198, 218, 255}, {236, 64, 122, 255}, {156, 204, 101, 255},
-    };
-
-    return palette[robot % 6];
-}
-
 /*
  ** robot n leaves the start on turn n + 1 (same as the terminal output),
  ** so its progress along the path is just (turn - robot) clamped
@@ -72,17 +62,13 @@ void draw_robots(gfx_t *gfx, core_t *core, float turn)
     char name[16];
     sfVector2f pos;
 
-    sfCircleShape_setRadius(gfx->circle, ROBOT_RADIUS);
-    sfCircleShape_setOrigin(gfx->circle,
-        (sfVector2f){ROBOT_RADIUS, ROBOT_RADIUS});
     for (int r = core->num_of_robots - 1; r >= 0; r--) {
         pos = robot_pos(gfx, core, r, turn);
-        sfCircleShape_setPosition(gfx->circle, pos);
-        sfCircleShape_setFillColor(gfx->circle, robot_color(r));
-        sfRenderWindow_drawCircleShape(gfx->win, gfx->circle, NULL);
+        sfRectangleShape_setPosition(gfx->square, pos);
+        sfRenderWindow_drawRectangleShape(gfx->win, gfx->square, NULL);
         snprintf(name, sizeof(name), "P%d", r + 1);
-        draw_label(gfx, name, (sfVector2f){pos.x - 8, pos.y + 8},
-            robot_color(r));
+        draw_label(gfx, name, (sfVector2f){pos.x - ROBOT_SIZE / 2 + 3,
+            pos.y - ROBOT_SIZE / 2 + 4}, sfWhite);
     }
     draw_hud(gfx, core, turn);
 }

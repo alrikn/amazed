@@ -54,7 +54,7 @@ static sfColor room_color(core_t *core, int index)
     if (index == core->matrix.index_start)
         return sfColor_fromRGB(70, 200, 110);
     if (index == core->matrix.index_end)
-        return sfColor_fromRGB(220, 70, 70);
+        return sfColor_fromRGB(70, 140, 230);
     return sfColor_fromRGB(170, 170, 185);
 }
 

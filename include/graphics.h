@@ -14,8 +14,8 @@
     #define WIN_H 800
     #define MARGIN 60.0f
     #define NODE_RADIUS 9.0f
-    #define ROBOT_RADIUS 7.0f
-    #define TURN_TIME 0.6f
+    #define ROBOT_SIZE 26.0f
+    #define TURN_TIME 1.5f
     #define FONT_PATH "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
 typedef struct gfx {
@@ -25,6 +25,7 @@ typedef struct gfx {
     sfClock *clock;
     sfCircleShape *circle;
     sfRectangleShape *line;
+    sfRectangleShape *square;
     float scale;
     float min_x;
     float min_y;

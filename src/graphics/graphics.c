@@ -8,6 +8,22 @@
 #include "my.h"
 #include "graphics.h"
 
+/*
+ ** the robots are big red squares with a white border
+*/
+static sfRectangleShape *make_robot_square(void)
+{
+    sfRectangleShape *square = sfRectangleShape_create();
+
+    sfRectangleShape_setSize(square, (sfVector2f){ROBOT_SIZE, ROBOT_SIZE});
+    sfRectangleShape_setOrigin(square,
+        (sfVector2f){ROBOT_SIZE / 2, ROBOT_SIZE / 2});
+    sfRectangleShape_setFillColor(square, sfColor_fromRGB(220, 30, 30));
+    sfRectangleShape_setOutlineColor(square, sfWhite);
+    sfRectangleShape_setOutlineThickness(square, 2);
+    return square;
+}
+
 static int init_gfx(gfx_t *gfx, core_t *core)
 {
     sfVideoMode mode = {{WIN_W, WIN_H}, 32};
@@ -25,6 +41,7 @@ static int init_gfx(gfx_t *gfx, core_t *core)
     gfx->clock = sfClock_create();
     gfx->circle = sfCircleShape_create();
     gfx->line = sfRectangleShape_create();
+    gfx->square = make_robot_square();
     compute_layout(gfx, core);
     return 0;
 }
@@ -36,6 +53,7 @@ static void destroy_gfx(gfx_t *gfx)
     if (gfx->font)
         sfFont_destroy(gfx->font);
     sfRectangleShape_destroy(gfx->line);
+    sfRectangleShape_destroy(gfx->square);
     sfCircleShape_destroy(gfx->circle);
     sfClock_destroy(gfx->clock);
     sfRenderWindow_destroy(gfx->win);
