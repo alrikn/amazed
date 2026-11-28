@@ -39,18 +39,26 @@ void free_core(core_t *core)
         free(core->matrix.arr_name);
     }
     matrix_free(core->matrix.matrix, core->num_of_nodes);
+    free(core->path);
 }
 
 int main(int argc, char **argv, char **env)
 {
     core_t core = {0};
 
+    if (argc == 2 && (my_strcmp(argv[1], "-g") == 0 ||
+    my_strcmp(argv[1], "--graphic") == 0))
+        core.graphic = true;
     parse_file(&core);
     if (core.error_ocurred) {
         free_core(&core);
         return 84;
     }
     bfs_pathfinder(&core);
+    if (!core.error_ocurred && core.graphic && core.path) {
+        my_cooler_putstr("\n");
+        run_graphics(&core);
+    }
     free_core(&core);
     if (core.error_ocurred)
         return 84;

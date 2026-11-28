@@ -73,4 +73,5 @@ int node_counter(core_t *core);
 int bfs_pathfinder(core_t *core);
 int error_message(core_t *core, int *parent);
 int path_printer(core_t *core, bool found, int *parent);
+int run_graphics(core_t *core);
 #endif

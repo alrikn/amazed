@@ -54,6 +54,9 @@ typedef struct core {
     bfs_t bfs_handle;
     bool links_exist;
     error_checker_t init;
+    bool graphic;
+    int *path;
+    int path_len;
 } core_t;
 
 #endif

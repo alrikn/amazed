@@ -11,6 +11,10 @@ NAME = amazed
 SRC = ./main.c \
 	./src/finding_end/bfs_algorithm.c \
 	./src/finding_end/printing_path.c \
+	./src/graphics/graphics.c \
+	./src/graphics/layout.c \
+	./src/graphics/draw_maze.c \
+	./src/graphics/draw_robots.c \
 	./src/making_matrix/parsing_file.c \
 	./src/making_matrix/parsing_links.c \
 	./src/making_matrix/making_nodes/add_node.c \
@@ -51,7 +55,8 @@ OBJ = $(SRC:.c=.o)
 CFLAGS = -Wall -g
 INCLUDE_PATH = ./include/
 LDFLAGS = -I$(INCLUDE_PATH)
-DESTINATION = -I$(INCLUDE_PATH) -L. -lmy
+CSFML = -lcsfml-graphics -lcsfml-window -lcsfml-system -lm
+DESTINATION = -I$(INCLUDE_PATH) -L. -lmy $(CSFML)
 
 all: $(NAME)
 

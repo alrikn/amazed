@@ -47,6 +47,19 @@ void print_staccato_robot(core_t *core, const int *path, const int path_len)
 }
 
 /*
+ ** keeps a copy of the path (start -> end) for the graphic mode
+*/
+static void save_path(core_t *core, const int *path, const int path_len)
+{
+    core->path = malloc(sizeof(int) * path_len);
+    if (!core->path)
+        return;
+    for (int i = 0; i < path_len; i++)
+        core->path[i] = path[path_len - 1 - i];
+    core->path_len = path_len;
+}
+
+/*
  ** we start at the end, and since there is only one path per node
  we just move up until we find the start
 */
@@ -63,6 +76,7 @@ int path_printer(core_t *core, bool found, int *parent)
         path_len++;
         node = parent[node];
     }
+    save_path(core, path, path_len);
     my_cooler_putstr("#moves\n");
     print_staccato_robot(core, path, path_len - 1);
     free(parent);
